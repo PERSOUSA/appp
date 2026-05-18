@@ -1,0 +1,38 @@
+{
+  "summary": "Comprehensive backend (pytest, 16 tests) + frontend (Playwright) smoke + integration testing for VOOLUA. Backend 100% pass: auth (register/login/me/refresh/logout/wrong-pwd/duplicate-email/no-token), users (update profile, change password ±, export, ranking, stats with 14-day daily array), goals (CRUD + progress with XP gain + streak), groups (create/list/get + 404 for non-member + delete), invites (create + public info no-auth + accept), chat (send text/image/proof + empty-msg 400 + list 404 non-member), and voting (own-proof rejection + 3-vote majority approval + +50 XP bonus to author). Verified Mongo _id never leaks (recursive check on every response). Frontend: login with seeded admin redirects to /, signup creates account and lands on /, Home renders hero + stats + goal modal opens + 'Meta criada' toast appears after creating goal, Dados renders charts + ranking-card, Grupos lists + create-modal works (group created), Group chat opens with composer-input + composer-send + composer-proof-btn + composer-image-btn + group-invite-btn data-testids, text message sent via Enter is rendered, Config + logout clears voolua_token, protected routes redirect to /login?next=… when unauthenticated.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dados (charts)", "issues": ["Recharts emits warnings 'width(-1) and height(-1) ... should be greater than 0' on initial mount — charts still render correctly afterwards but the ResponsiveContainer's parent likely lacks an explicit min-height while measuring. Cosmetic / console-only."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "(Optional) Wrap Recharts ResponsiveContainer on /dados in a parent with min-height to silence width(-1)/height(-1) warnings.",
+    "(Optional) Consider not calling GET /api/auth/me when no voolua_token exists in localStorage to avoid the two 401s logged on /login load (cosmetic console noise)."
+  ],
+  "critical_code_review_comments": [
+    "auth_utils.set_auth_cookies uses samesite='none' + secure=True — correct for cross-site preview but the frontend already falls back to Bearer/localStorage, which is the actually working path.",
+    "server.public_user is used in /auth/login and /auth/register but not consistently elsewhere; profile fields are stripped via projection ({_id:0,password_hash:0}) which is fine.",
+    "Goal /progress endpoint returns the goal merged with xp_gained — clear and used by Home toast.",
+    "Vote endpoint correctly enforces (a) is_proof, (b) cannot vote own proof, (c) at least 3 votes & majority before deciding, (d) +50 XP bonus granted only on the approved transition (idempotent via 'updated.approved is not True' guard).",
+    "Brute-force lockout sets locked_until on every failed attempt — works but the 15min window is rolling on every fail (acceptable).",
+    "seed_admin updates password when env-provided one changes (verified by login passing on fresh DB)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (new)",
+    "/app/backend/tests/__init__.py (new)"
+  ],
+  "success_rate": {"backend": "100% (16/16)", "frontend": "100% of smoke flows tested"},
+  "test_credentials": "admin@voolua.app / Voolua@2026 (seeded). Test users created on-the-fly with @voolua-ui.com / @voolua-test.com domains (the .test TLD is blocked by Pydantic EmailStr, so tests use voolua-test.com).",
+  "seed_data_creation": "Several TEST_ prefixed users + 1 group 'TEST UI Group' were created during testing. Goal 'TEST UI Meta' created and left on admin. Safe to ignore or clean by deleting users with email LIKE 'usera_%@voolua-test.com' / 'userb_%' etc.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend test file is at /app/backend/tests/backend_test.py and requires REACT_APP_BACKEND_URL env (read from frontend/.env). Use a non-reserved email domain (NOT .test) for synthetic users due to Pydantic EmailStr. Chat composer data-testids: composer-input, composer-send, composer-image-btn, composer-proof-btn, group-invite-btn, group-back. Home goal-completion is via checkmark icon next to each goal row (separate clickable button) rather than the row itself.",
+  "rca of the issue": "N/A — no failures observed."
+}
