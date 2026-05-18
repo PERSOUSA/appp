@@ -1,0 +1,78 @@
+{
+  "theme": "dark",
+  "archetype": "7 (Electric & Neon)",
+  "brand_name": "VOOLUA",
+  "colors": {
+    "background": "#050505",
+    "card": "#111111",
+    "border": "rgba(255,255,255,0.06)",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#9ca3af",
+    "neon": {
+      "green": "#00FF88",
+      "blue": "#00C2FF",
+      "purple": "#B026FF",
+      "pink": "#FF2D9A"
+    }
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Inter",
+    "style": "Minimalist, clean, modern, premium SaaS dashboard style"
+  },
+  "styling": {
+    "border_radius": "18px",
+    "shadows": "Soft neon glow on interactive elements, e.g. box-shadow: 0 0 10px rgba(0, 255, 136, 0.3)",
+    "transitions": "200ms ease",
+    "mobile_first": true
+  },
+  "layout_and_spacing": {
+    "general": "Mobile-first approach. Uses deep dark backgrounds and card-based layouts. Spacing should be generous (p-4 to p-6 inside cards, gap-4 between items).",
+    "bottom_nav": "Persistent bottom navigation on mobile: Início, Dados, Grupos, Config, Perfil. Blur glassmorphism backdrop.",
+    "cards": "Background #111111, border rgba(255,255,255,0.06) 1px solid, border-radius 18px. Neon colored icons."
+  },
+  "components": {
+    "hero_card": "Level/Streak card at top of Home dashboard. Displays user's level, XP progress bar with neon glow (e.g., Neon Green or Blue), and motivational title like 'Continue evoluindo'.",
+    "goal_card": "Daily goals list. Each item is a card with a neon colored icon (representing category), text, and a completion action. Completed state has a subtle neon border glow and XP animation.",
+    "charts": "Data screen with XP charts and goals/day charts. Use Recharts with custom tooltips, neon colors for lines/bars, and dark grid lines (rgba(255,255,255,0.05)).",
+    "group_chat": "Chat bubbles for communication. Left align for others, right align for user. Includes image upload functionality for goal proofs.",
+    "proof_judgment": "Voting system for goal proofs in groups. Shows proof image and approve/reject buttons with neon green/pink colors.",
+    "invite_modal": "Shareable link modal, neon glow on the 'Copy Link' button.",
+    "bottom_navigation": "Fixed at bottom, icon + text. Active state uses neon glow and highlighted text/icon."
+  },
+  "media_urls": {
+    "user_avatars": [
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxwb3J0cmFpdCUyMGF2YXRhcnxlbnwwfHx8fDE3NzkxNDMxOTN8MA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1740252117027-4275d3f84385?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwzfHxwb3J0cmFpdCUyMGF2YXRhcnxlbnwwfHx8fDE3NzkxNDMxOTN8MA&ixlib=rb-4.1.0&q=85",
+      "https://images.pexels.com/photos/7832476/pexels-photo-7832476.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    ],
+    "goal_proofs": [
+      {
+        "category": "Gym/Workout",
+        "url": "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxneW0lMjB3b3Jrb3V0fGVufDB8fHx8MTc3OTE0MzE5M3ww&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "Coding/Work",
+        "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwxfHxsYXB0b3AlMjBjb2Rpbmd8ZW58MHx8fHwxNzc5MTQzMTkzfDA&ixlib=rb-4.1.0&q=85"
+      },
+      {
+        "category": "Study",
+        "url": "https://images.unsplash.com/photo-1620275765334-4ed948bb4502?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHxzdHVkeWluZyUyMG5vdGVib29rfGVufDB8fHx8MTc3OTE0MzE5M3ww&ixlib=rb-4.1.0&q=85"
+      }
+    ]
+  },
+  "testing_attributes": {
+    "rule": "All interactive and key informational elements MUST include a data-testid attribute for robust automated testing."
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the dark theme colors (#050505 background, #111111 cards) and neon accents.",
+    "Implement the bottom navigation bar to be persistent across the main screens.",
+    "Apply 18px border-radius to cards and buttons. Add soft neon glow shadows to interactive elements.",
+    "Use 200ms ease transitions for hover and active states.",
+    "Ensure the app is fully mobile-responsive (mobile-first design).",
+    "Never use generic placeholder image URLs, always use the media URLs provided in this document.",
+    "Use Shadcn UI customized heavily with the provided border radius, dark theme colors, and neon glows.",
+    "For typography, import Outfit for headings and Inter for body text.",
+    "Include data-testid attributes (kebab-case, role-based) on all actionable items and key informational blocks."
+  ]
+}
