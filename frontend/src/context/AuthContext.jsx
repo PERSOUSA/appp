@@ -8,6 +8,12 @@ export function AuthProvider({ children }) {
     const [loading, setLoading] = useState(true);
 
     const refresh = useCallback(async () => {
+        const hasToken = !!localStorage.getItem("voolua_token");
+        if (!hasToken) {
+            setUser(false);
+            setLoading(false);
+            return;
+        }
         try {
             const { data } = await api.get("/auth/me");
             setUser(data);
